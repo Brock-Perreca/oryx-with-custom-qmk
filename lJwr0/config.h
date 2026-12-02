@@ -8,7 +8,7 @@
 #undef MOUSEKEY_TIME_TO_MAX
 #define MOUSEKEY_TIME_TO_MAX 90
 
-#define SERIAL_NUMBER "lJwr0/Wv7Axo"
+#define SERIAL_NUMBER "lJwr0/m5Wmeq"
 #define LAYER_STATE_8BIT
 
 #define TAPPING_TERM_PER_KEY
