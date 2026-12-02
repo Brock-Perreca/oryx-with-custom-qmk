@@ -106,7 +106,7 @@ gh run watch $runId --exit-status
 
 ```powershell
 $artifact = "<geometry>_<layout_id>"   # e.g. voyager_lJwr0
-$dest = "D:\Jarvisssets\downloadsoyager-firmware\$runId"   # not %LOCALAPPDATA%: the Claude app (MSIX) redirects it to a private copy that zapp in a real terminal cannot see
+$dest = "D:\Jarvis\assets\downloads\voyager-firmware\$runId"   # not %LOCALAPPDATA%: the Claude app (MSIX) redirects it to a private copy that zapp in a real terminal cannot see
 New-Item -ItemType Directory -Path $dest -Force | Out-Null
 gh run download $runId --name $artifact --dir $dest
 $firmware = Get-ChildItem $dest -Include *.bin,*.hex -Recurse | Select-Object -First 1
@@ -133,7 +133,7 @@ zapp waits for the bootloader, flashes, and reports progress. Start it in the us
 
 ### 5g. Post-flash
 
-- Exit 0 → report success and the firmware path (it lives under `D:\Jarvisssets\downloadsoyager-firmware\<runId>\` if the user wants to roll back).
+- Exit 0 → report success and the firmware path (it lives under `D:\Jarvis\assets\downloads\voyager-firmware\<runId>\` if the user wants to roll back).
 - Non-zero → show zapp's error and offer to retry (re-enter bootloader → re-run `zapp flash $firmware.FullName`).
 
 ## Notes on tooling
