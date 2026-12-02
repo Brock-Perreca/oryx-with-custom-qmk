@@ -27,26 +27,26 @@ layers:
   - \
   - Shift
   - {t: A, h: Nav}
-  - {t: R, h: MOD_LCTL}
-  - {t: S, h: MOD_LSFT}
+  - {t: R, h: Ctrl}
+  - {t: S, h: Shift}
   - {t: T, h: Sym+Num}
   - D
   - H
   - {t: N, h: Sym+Num}
-  - {t: E, h: MOD_RSFT}
-  - {t: I, h: MOD_RCTL}
+  - {t: E, h: Shift}
+  - {t: I, h: Ctrl}
   - {t: O, h: Nav}
   - ''''
   - Ctrl
-  - {t: Z, h: MOD_LGUI}
-  - {t: X, h: MOD_LALT}
+  - {t: Z, h: Win}
+  - {t: X, h: Alt}
   - C
   - V
   - B
   - K
   - M
   - ','
-  - {t: ., h: MOD_RALT}
+  - {t: ., h: AltGr}
   - /
   - Meh
   - {t: ␣, h: Nav}
@@ -133,14 +133,14 @@ layers:
   - F11
   - ''
   - {t: '`', h: Nav}
-  - {t: '-', h: MOD_LCTL}
-  - {t: '=', h: MOD_LSFT}
+  - {t: '-', h: Ctrl}
+  - {t: '=', h: Shift}
   - {t: (, type: held}
   - )
   - '>'
   - '4'
-  - {t: '5', h: MOD_RSFT}
-  - {t: '6', h: MOD_RCTL}
+  - {t: '5', h: Shift}
+  - {t: '6', h: Ctrl}
   - {t: '*', h: Nav}
   - F12
   - ''
