@@ -1,0 +1,85 @@
+name: Build firmware
+
+# Code-first: the layout lives in lJwr0/ in this repo, not in Oryx. Every push that touches the
+# layout builds the firmware (artifact voyager_lJwr0) and redraws keymap-drawer/keymap.svg.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "lJwr0/**"
+      - "qmk_firmware"
+      - "keymap-drawer/config.yaml"
+      - ".github/workflows/build.yml"
+      - "Dockerfile"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-main
+  cancel-in-progress: true
+
+env:
+  LAYOUT_ID: lJwr0
+  LAYOUT_GEOMETRY: voyager
+  FIRMWARE_VERSION: "25" # the zsa/qmk_firmware branch is firmware<N>; bump with the submodule
+  KEYMAP_DRAWER_VERSION: "0.23.0"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+        with:
+          submodules: recursive
+
+      - name: Build qmk docker image
+        run: docker build -t qmk .
+
+      - name: Install community modules
+        run: |
+          # getreuer's QMK modules (orbital_mouse)
+          git clone --depth 1 https://github.com/getreuer/qmk-modules.git qmk_firmware/modules/getreuer
+
+      - name: Build the layout
+        id: build-layout
+        run: |
+          keymaps_dir="qmk_firmware/keyboards/zsa/${LAYOUT_GEOMETRY}/keymaps"
+          rm -rf "${keymaps_dir}/${LAYOUT_ID}"
+          mkdir -p "${keymaps_dir}" && cp -r "${LAYOUT_ID}" "${keymaps_dir}/"
+
+          docker run -v ./qmk_firmware:/root --rm qmk /bin/sh -c "
+            qmk setup zsa/qmk_firmware -b firmware${FIRMWARE_VERSION} -y || echo 'qmk setup warned, carrying on'
+            set -e
+            make zsa/${LAYOUT_GEOMETRY}:${LAYOUT_ID}
+            qmk c2json -kb zsa/${LAYOUT_GEOMETRY} -km ${LAYOUT_ID} -o /root/c2json.json keyboards/zsa/${LAYOUT_GEOMETRY}/keymaps/${LAYOUT_ID}/keymap.c
+          "
+
+          normalized_layout_geometry="$(echo "${LAYOUT_GEOMETRY}" | sed 's/\//_/g')"
+          echo built_layout_file=$(find ./qmk_firmware -maxdepth 1 -type f -regex ".*${normalized_layout_geometry}.*\.\(bin\|hex\)$") >> "$GITHUB_OUTPUT"
+          echo normalized_layout_geometry=${normalized_layout_geometry} >> "$GITHUB_OUTPUT"
+
+      - name: Upload firmware
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ steps.build-layout.outputs.normalized_layout_geometry }}_${{ env.LAYOUT_ID }}
+          path: ${{ steps.build-layout.outputs.built_layout_file }}
+
+      - name: Draw the layout picture
+        run: |
+          pip install "keymap-drawer==${KEYMAP_DRAWER_VERSION}"
+          keymap -c keymap-drawer/config.yaml parse -q qmk_firmware/c2json.json \
+            -l Main Gaming Sym+Num Nav System > keymap-drawer/keymap.yaml
+          keymap -c keymap-drawer/config.yaml draw keymap-drawer/keymap.yaml > keymap-drawer/keymap.svg
+
+      - name: Commit the picture
+        run: |
+          git config --local user.name "github-actions"
+          git config --local user.email "github-actions@github.com"
+          git add keymap-drawer/keymap.yaml keymap-drawer/keymap.svg
+          git commit -m "🖼 keymap picture" || echo "Picture unchanged"
+          git push
