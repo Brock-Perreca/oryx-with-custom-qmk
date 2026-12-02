@@ -1,37 +1,25 @@
-# Oryx with custom QMK
+# Voyager layout (lJwr0)
 
-This repository allows combining the convenience of [Oryx’s](https://www.zsa.io/oryx) graphical layout editing with the power of [QMK](https://qmk.fm), allowing you to customize your Oryx layout with advanced QMK features like Achordion and Repeat Key, while automating firmware builds through GitHub Actions.
+Brock's ZSA Voyager layout, kept as QMK code. It started as a fork of
+[poulainpi/oryx-with-custom-qmk](https://github.com/poulainpi/oryx-with-custom-qmk), which merged
+Oryx edits with custom QMK code; since 2026-12-02 it is **code-first**: the layout lives only in
+`lJwr0/`, and Oryx is no longer used.
 
-For a detailed guide, check out the full [blog post here](https://blog.zsa.io/oryx-custom-qmk-features).
+![The layout, every layer](keymap-drawer/keymap.svg)
 
-## How it works
+Letters are drawn as they type in Colemak: the board sends QWERTY and Windows remaps it.
 
-Each time you run the GitHub Action, the workflow will:
-1. Fetch the latest changes made in Oryx.
-2. Merge them with any QMK features you've added in the source code.
-3. Build the firmware, incorporating modifications from both Oryx and your custom source code.
+## How a change ships
 
-## How to use
+1. Edit `lJwr0/` (keymap, config, rules) and push to `main`.
+2. **Build firmware** runs on its own: it builds the firmware (artifact `voyager_lJwr0`) and redraws
+   the picture above with [keymap-drawer](https://github.com/caksoylar/keymap-drawer).
+3. Flash the `.bin` with `zapp flash <file>` and press the reset button on the underside.
 
-1. Fork this repository (be sure to **uncheck the "Copy the main branch only" option**).
-2. To initialize the repository with your layout:
-   - Go to the **Actions** tab.
-   - Select **Fetch and build layout**.
-   - Click **Run workflow**.
-   - Input your layout ID and keyboard type (your layout must be public in Oryx), then run the workflow.
-   - (To avoid having to input values each time, you can modify the default values at the top of the `.github/workflows/fetch-and-build-layout.yml` file).
-3. A folder containing your layout will be generated at the root of the repository.
-4. You can now add your custom QMK features to this folder:
-   - Edit `config.h`, `keymap.c` and `rules.mk` according to the [QMK documentation](https://github.com/qmk/qmk_firmware/tree/master/docs/features).
-   - Commit and push to the **main** branch.
-5. You can continue editing your layout through Oryx:
-   - Make your changes in Oryx. 
-   - Optionally, add a description of your changes in the **Some notes about what you changed** field; if provided, this will be used as commit message.
-   - Confirm changes by clicking the **Compile this layout** button.
-6. To build the firmware (including both Oryx and code modifications), rerun the GitHub Action. The firmware will be available for download in the action’s artifacts.
-7. Flash your downloaded firmware using [Keymapp](https://www.zsa.io/flash#flash-keymap).
-8. Enjoy!
+The full procedure, for agents, is the `/keymap` skill in `.claude/skills/keymap/`.
 
-## Oryx Chrome extension
+## What the custom code adds
 
-To make building even easier, [@nivekmai](https://github.com/nivekmai) created an [Oryx Chrome extension](https://chromewebstore.google.com/detail/oryx-extension/bocjciklgnhkejkdfilcikhjfbmbcjal) to be able to trigger the GitHub Actions from inside Oryx itself.
+- Orbital Mouse (getreuer's module) on the System layer, with QMK's own mouse keys blocked.
+- Caps Word that treats `;` as a letter, because it types `o` in Colemak.
+- Per-key tapping terms, Permissive Hold and Flow Tap for the home-row mods.
