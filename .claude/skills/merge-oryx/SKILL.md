@@ -85,7 +85,7 @@ Use `AskUserQuestion`:
 gh auth status
 ```
 
-If it errors with "not logged into any GitHub hosts", stop and tell the user to run `! gh auth login` in the prompt (the `!` prefix runs it inline so the OAuth flow lands here). After auth, retry.
+This clone has two remotes; `gh repo set-default Brock-Perreca/oryx-with-custom-qmk` is set so `gh` targets the fork, not upstream (upstream answers 403). If `gh auth status` errors with "not logged into any GitHub hosts", stop and tell the user to run `! gh auth login` in the prompt (the `!` prefix runs it inline so the OAuth flow lands here). After auth, retry.
 
 ### 5d. Start and watch the GitHub Actions run
 
@@ -106,7 +106,7 @@ gh run watch $runId --exit-status
 
 ```powershell
 $artifact = "<geometry>_<layout_id>"   # e.g. voyager_lJwr0
-$dest = Join-Path $env:LOCALAPPDATA "oryx-flash\$runId"
+$dest = "D:\Jarvisssets\downloadsoyager-firmware\$runId"   # not %LOCALAPPDATA%: the Claude app (MSIX) redirects it to a private copy that zapp in a real terminal cannot see
 New-Item -ItemType Directory -Path $dest -Force | Out-Null
 gh run download $runId --name $artifact --dir $dest
 $firmware = Get-ChildItem $dest -Include *.bin,*.hex -Recurse | Select-Object -First 1
@@ -129,11 +129,11 @@ On **Ready**:
 zapp flash $firmware.FullName
 ```
 
-zapp waits for the bootloader, flashes, and reports progress. Surface its output.
+zapp waits for the bootloader, flashes, and reports progress. Start it in the user's Terminal panel (`run_in_terminal`) before they press the reset button, so it is already waiting; then read its output.
 
 ### 5g. Post-flash
 
-- Exit 0 → report success and the firmware path (it lives under `%LOCALAPPDATA%\oryx-flash\<runId>\` if the user wants to roll back).
+- Exit 0 → report success and the firmware path (it lives under `D:\Jarvisssets\downloadsoyager-firmware\<runId>\` if the user wants to roll back).
 - Non-zero → show zapp's error and offer to retry (re-enter bootloader → re-run `zapp flash $firmware.FullName`).
 
 ## Notes on tooling
