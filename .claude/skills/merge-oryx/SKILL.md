@@ -66,7 +66,7 @@ git push
 
 ## 5. Build & Flash (after push)
 
-Once the push to `main` lands, the **Fetch and build layout** GitHub Action runs automatically and produces a firmware artifact named `<geometry>_<layout_id>` (e.g. `voyager_lJwr0`) containing a `.bin` (Voyager / Moonlander / Planck / Halfmoon) or `.hex` (ErgoDox EZ).
+The **Fetch and build layout** GitHub Action only runs when started by hand (`workflow_dispatch`; a push does not trigger it). It re-fetches Oryx, merges into `main`, builds, and produces a firmware artifact named `<geometry>_<layout_id>` (e.g. `voyager_lJwr0`) containing a `.bin` (Voyager / Moonlander / Planck / Halfmoon) or `.hex` (ErgoDox EZ).
 
 ### 5a. Determine layout id and geometry
 
@@ -87,20 +87,15 @@ gh auth status
 
 If it errors with "not logged into any GitHub hosts", stop and tell the user to run `! gh auth login` in the prompt (the `!` prefix runs it inline so the OAuth flow lands here). After auth, retry.
 
-### 5d. Watch the GitHub Actions run
+### 5d. Start and watch the GitHub Actions run
 
-The push from step 4 triggered a workflow run. Find and watch it:
+Start the build, then find and watch it:
 
 ```powershell
-# Wait briefly for the run to register, then grab its id (matched to current HEAD).
-$sha = (git rev-parse HEAD).Trim()
-$runId = $null
-foreach ($_ in 1..10) {
-  $runId = gh run list --workflow "fetch-and-build-layout.yml" --commit $sha --limit 1 --json databaseId --jq '.[0].databaseId'
-  if ($runId) { break }
-  Start-Sleep -Seconds 3
-}
-if (-not $runId) { throw "No workflow run found for commit $sha yet — check the Actions tab." }
+gh workflow run fetch-and-build-layout.yml --ref main
+Start-Sleep -Seconds 5
+$runId = gh run list --workflow "fetch-and-build-layout.yml" --event workflow_dispatch --limit 1 --json databaseId --jq '.[0].databaseId'
+if (-not $runId) { throw "No workflow run found yet — check the Actions tab." }
 
 gh run watch $runId --exit-status
 ```
