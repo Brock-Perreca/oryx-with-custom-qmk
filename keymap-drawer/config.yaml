@@ -6,7 +6,7 @@ parse_config:
   trans_legend: ""
   raw_binding_map:
     # DUAL_FUNC_0 in keymap.c: tap types *, hold is the Nav layer
-    "LT(6, KC_F21)": { t: "*", h: "Nav" }
+    DUAL_FUNC_0: { t: "*", h: "Nav" }
   qmk_keycode_map:
     # keymap-drawer's defaults (setting this replaces them, so they are repeated here)
     XXXXXXX: ""

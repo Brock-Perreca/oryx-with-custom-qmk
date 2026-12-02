@@ -56,7 +56,6 @@ jobs:
             qmk setup zsa/qmk_firmware -b firmware${FIRMWARE_VERSION} -y || echo 'qmk setup warned, carrying on'
             set -e
             make zsa/${LAYOUT_GEOMETRY}:${LAYOUT_ID}
-            qmk c2json -kb zsa/${LAYOUT_GEOMETRY} -km ${LAYOUT_ID} -o /root/c2json.json keyboards/zsa/${LAYOUT_GEOMETRY}/keymaps/${LAYOUT_ID}/keymap.c
           "
 
           normalized_layout_geometry="$(echo "${LAYOUT_GEOMETRY}" | sed 's/\//_/g')"
@@ -71,6 +70,9 @@ jobs:
 
       - name: Draw the layout picture
         run: |
+          docker run -v ./qmk_firmware:/root --rm qmk \
+            qmk c2json --no-cpp -kb zsa/${LAYOUT_GEOMETRY} -km ${LAYOUT_ID} -o /root/c2json.json \
+            keyboards/zsa/${LAYOUT_GEOMETRY}/keymaps/${LAYOUT_ID}/keymap.c
           pip install "keymap-drawer==${KEYMAP_DRAWER_VERSION}"
           keymap -c keymap-drawer/config.yaml parse -q qmk_firmware/c2json.json \
             -l Main Gaming Sym+Num Nav System > keymap-drawer/keymap.yaml
