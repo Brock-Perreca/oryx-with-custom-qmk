@@ -78,6 +78,8 @@ jobs:
             -l Main Gaming Sym+Num Nav System > keymap-drawer/keymap.yaml
           # ZSA's fork calls the layout LAYOUT_voyager; QMK's keyboard database (which the drawer reads) calls it LAYOUT
           sed -i 's/layout_name: LAYOUT_voyager/layout_name: LAYOUT/' keymap-drawer/keymap.yaml
+          # the drawer prints mod-tap holds raw (h: MOD_LCTL); give them plain names
+          sed -i -E 's/h: MOD_[LR]CTL/h: Ctrl/; s/h: MOD_[LR]SFT/h: Shift/; s/h: MOD_LALT/h: Alt/; s/h: MOD_RALT/h: AltGr/; s/h: MOD_[LR]GUI/h: Win/' keymap-drawer/keymap.yaml
           keymap -c keymap-drawer/config.yaml draw keymap-drawer/keymap.yaml > keymap-drawer/keymap.svg
 
       - name: Commit the picture
