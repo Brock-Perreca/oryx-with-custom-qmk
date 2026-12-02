@@ -76,6 +76,8 @@ jobs:
           pip install "keymap-drawer==${KEYMAP_DRAWER_VERSION}"
           keymap -c keymap-drawer/config.yaml parse -q qmk_firmware/c2json.json \
             -l Main Gaming Sym+Num Nav System > keymap-drawer/keymap.yaml
+          # ZSA's fork calls the layout LAYOUT_voyager; QMK's keyboard database (which the drawer reads) calls it LAYOUT
+          sed -i 's/qmk_layout: LAYOUT_voyager/qmk_layout: LAYOUT/' keymap-drawer/keymap.yaml
           keymap -c keymap-drawer/config.yaml draw keymap-drawer/keymap.yaml > keymap-drawer/keymap.svg
 
       - name: Commit the picture
