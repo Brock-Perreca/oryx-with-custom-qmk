@@ -1,0 +1,267 @@
+layout: {qmk_keyboard: zsa/voyager, layout_name: LAYOUT}
+layers:
+  Main:
+  - Esc
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  - '5'
+  - '6'
+  - '7'
+  - '8'
+  - '9'
+  - '0'
+  - {t: System, h: tap-toggle}
+  - ⇥
+  - Q
+  - W
+  - F
+  - P
+  - G
+  - J
+  - L
+  - U
+  - Y
+  - ;
+  - \
+  - Shift
+  - {t: A, h: Nav}
+  - {t: R, h: MOD_LCTL}
+  - {t: S, h: MOD_LSFT}
+  - {t: T, h: Sym+Num}
+  - D
+  - H
+  - {t: N, h: Sym+Num}
+  - {t: E, h: MOD_RSFT}
+  - {t: I, h: MOD_RCTL}
+  - {t: O, h: Nav}
+  - ''''
+  - Ctrl
+  - {t: Z, h: MOD_LGUI}
+  - {t: X, h: MOD_LALT}
+  - C
+  - V
+  - B
+  - K
+  - M
+  - ','
+  - {t: ., h: MOD_RALT}
+  - /
+  - Meh
+  - {t: ␣, h: Nav}
+  - ⌫
+  - {t: Gaming, h: tap-toggle}
+  - {t: ⏎, h: Sym+Num}
+  Gaming:
+  - ''
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  - '5'
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - {t: Nav, h: sticky}
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - A
+  - R
+  - S
+  - T
+  - ''
+  - ''
+  - N
+  - E
+  - I
+  - O
+  - ''''
+  - ''
+  - Z
+  - X
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - /
+  - ''
+  - ␣
+  - ''
+  - {type: held}
+  - {t: ⏎, h: Sym+Num}
+  Sym+Num:
+  - Esc
+  - F1
+  - F2
+  - F3
+  - F4
+  - F5
+  - F6
+  - F7
+  - F8
+  - F9
+  - F10
+  - Layer lock
+  - '@'
+  - '#'
+  - '!'
+  - $
+  - '{'
+  - '}'
+  - <
+  - '7'
+  - '8'
+  - '9'
+  - /
+  - F11
+  - ''
+  - {t: '`', h: Nav}
+  - {t: '-', h: MOD_LCTL}
+  - {t: '=', h: MOD_LSFT}
+  - {t: (, type: held}
+  - )
+  - '>'
+  - '4'
+  - {t: '5', h: MOD_RSFT}
+  - {t: '6', h: MOD_RCTL}
+  - {t: '*', h: Nav}
+  - F12
+  - ''
+  - ^
+  - '&'
+  - '%'
+  - '['
+  - ']'
+  - '0'
+  - '1'
+  - '2'
+  - '3'
+  - .
+  - ''
+  - ''
+  - Del
+  - '0'
+  - ''
+  Nav:
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - Layer lock
+  - ''
+  - ''
+  - ''
+  - Scroll ↑
+  - ''
+  - Ball faster
+  - Click
+  - Home
+  - ↑
+  - End
+  - ''
+  - ''
+  - ''
+  - {t: Caps Word, type: held}
+  - Right click
+  - Scroll ↓
+  - Click
+  - Ball slower
+  - Ctl+←
+  - ←
+  - ↓
+  - →
+  - Ctl+→
+  - ''
+  - Caps Lock
+  - ''
+  - ''
+  - Middle click
+  - ''
+  - ''
+  - ''
+  - Ctl+Sft+⇥
+  - Ctl+⇥
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - {t: Main, h: toggle}
+  - ''
+  System:
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - Drag scroll
+  - ''
+  - Bright −
+  - Bright +
+  - Lights
+  - ''
+  - {type: held}
+  - ''
+  - ''
+  - Right click
+  - Mouse fwd
+  - Click
+  - Scroll ↑
+  - ''
+  - Vol −
+  - Vol +
+  - Mute
+  - ''
+  - ''
+  - Shift
+  - ''
+  - Steer ←
+  - Mouse back
+  - Steer →
+  - Scroll ↓
+  - /
+  - Prev
+  - Next
+  - Play
+  - ''
+  - ''
+  - Ctrl
+  - Mouse ←
+  - Mouse ↑
+  - Mouse ↓
+  - Mouse →
+  - Middle click
+  - ''
+  - This PC
+  - Sleep
+  - Power
+  - ''
+  - ''
+  - Mouse fast
+  - Mouse slow
+  - ''
+  - ''
