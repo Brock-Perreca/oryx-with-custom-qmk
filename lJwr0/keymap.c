@@ -56,13 +56,13 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 uint16_t get_tapping_term(uint16_t keycode, keyrecord_t *record) {
     switch (keycode) {
         case MT(MOD_LCTL, KC_S):
-            return TAPPING_TERM + 300;
+            return TAPPING_TERM + 100;
         case MT(MOD_LGUI, KC_Z):
             return TAPPING_TERM + 50;
         case MT(MOD_LALT, KC_X):
             return TAPPING_TERM + 50;
         case MT(MOD_RCTL, KC_L):
-            return TAPPING_TERM + 300;
+            return TAPPING_TERM + 100;
         case KC_QUOTE:
             return TAPPING_TERM + 50;
         case MT(MOD_RALT, KC_DOT):
@@ -80,6 +80,62 @@ uint16_t get_tapping_term(uint16_t keycode, keyrecord_t *record) {
         default:
             return TAPPING_TERM;
     }
+}
+
+// ---- Chordal Hold (custom, not from Oryx) ----
+// A home-row Ctrl or Shift only acts as a modifier when the next key is on the other hand.
+// Same-hand rolls type letters instead of firing shortcuts. Keycodes below are QWERTY; the
+// comments give the Colemak letter Windows types.
+const char chordal_hold_layout[MATRIX_ROWS][MATRIX_COLS] PROGMEM = LAYOUT(
+  'L', 'L', 'L', 'L', 'L', 'L', 'R', 'R', 'R', 'R', 'R', 'R',
+  'L', 'L', 'L', 'L', 'L', 'L', 'R', 'R', 'R', 'R', 'R', 'R',
+  'L', 'L', 'L', 'L', 'L', 'L', 'R', 'R', 'R', 'R', 'R', 'R',
+  'L', 'L', 'L', 'L', 'L', 'L', 'R', 'R', 'R', 'R', 'R', 'R',
+  '*', '*', '*', '*'
+);
+
+bool get_chordal_hold(uint16_t tap_hold_keycode, keyrecord_t *tap_hold_record,
+                      uint16_t other_keycode, keyrecord_t *other_record) {
+    // Layer keys (A, T, N, O, Space, Enter, the * key) work as before: either hand.
+    if (!IS_QK_MOD_TAP(tap_hold_keycode)) {
+        return true;
+    }
+    // Only Ctrl and Shift get the rule. Win (Z), Alt (X) and AltGr (.) work as before,
+    // so Alt+Tab and Win shortcuts stay one-handed.
+    if ((QK_MOD_TAP_GET_MODS(tap_hold_keycode) & (MOD_LCTL | MOD_LSFT)) == 0) {
+        return true;
+    }
+    // The left Ctrl (R) keeps its one-handed shortcuts.
+    if (tap_hold_keycode == MT(MOD_LCTL, KC_S)) {
+        switch (get_tap_keycode(other_keycode)) {
+            case KC_Z:   // undo
+            case KC_X:   // cut
+            case KC_C:   // copy
+            case KC_V:   // paste
+            case KC_A:   // select all
+            case KC_D:   // save (Colemak S)
+            case KC_W:   // close tab
+            case KC_F:   // new tab (Colemak T)
+            case KC_TAB: // switch tab
+                return true;
+        }
+    }
+    return get_chordal_hold_default(tap_hold_record, other_record);
+}
+
+// ---- Flow Tap tweak ----
+// Flow Tap turns a home-row key into a plain letter when it follows another key within
+// FLOW_TAP_TERM, which also ate Shift when capitalizing right after a space. Shift after
+// Space is now always allowed; mid-word, Flow Tap still guards against misfires.
+uint16_t get_flow_tap_term(uint16_t keycode, keyrecord_t *record, uint16_t prev_keycode) {
+    if (!is_flow_tap_key(keycode) || !is_flow_tap_key(prev_keycode)) {
+        return 0;
+    }
+    if (IS_QK_MOD_TAP(keycode) && (QK_MOD_TAP_GET_MODS(keycode) & MOD_LSFT) &&
+        get_tap_keycode(prev_keycode) == KC_SPC) {
+        return 0;
+    }
+    return FLOW_TAP_TERM;
 }
 
 
